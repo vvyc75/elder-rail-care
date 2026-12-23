@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">高铁老人出行看护</view>
+    <view class="hero-sub">家属远程监护 · 车站与列车全程照看</view>
+  </view>
+
+  <view class="grid">
+    <view class="entry" bindtap="goApply">
+      <view class="icon">📝</view>
+      <view class="name">提交看护申请</view>
+      <view class="desc">四步填写，可复用老人档案</view>
+    </view>
+    <view class="entry" bindtap="goOrders">
+      <view class="icon">🎫</view>
+      <view class="name">我的看护订单</view>
+      <view class="desc">查看进度与看护时间线</view>
+    </view>
+    <view class="entry" bindtap="goMessages">
+      <view class="icon">🔔</view>
+      <view class="name">消息通知</view>
+      <view class="desc">审核结果与紧急告警</view>
+    </view>
+    <view class="entry" bindtap="goElders">
+      <view class="icon">👵</view>
+      <view class="name">老人档案</view>
+      <view class="desc">一次建立，以后直接选用</view>
+    </view>
+  </view>
+
+  <view class="card urgent" wx:if="{{urgent}}">
+    <view class="urgent-title">紧急告警</view>
+    <view class="urgent-text">{{urgent.title}}</view>
+    <view class="urgent-time">{{urgent.createdAt}}</view>
+  </view>
+
+  <view class="footer-tip">老人无需使用手机，全程由家属与工作人员完成</view>
+</view>

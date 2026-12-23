@@ -1,0 +1,24 @@
+<view class="page">
+  <scroll-view class="tabs" scroll-x>
+    <view class="tab {{current === item.value ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="value" data-value="{{item.value}}" bindtap="switchTab">
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <view class="card empty" wx:if="{{list.length === 0}}">
+    <view>暂无看护订单</view>
+    <view class="link" bindtap="goApply">去提交申请 ›</view>
+  </view>
+
+  <view class="card order" wx:for="{{orders}}" wx:key="orderNo"
+        data-no="{{item.orderNo}}" bindtap="goDetail">
+    <view class="top">
+      <view class="no">{{item.orderNo}}</view>
+      <view class="tag {{STATUS_MAP[item.status].cls}}">{{STATUS_MAP[item.status].text}}</view>
+    </view>
+    <view class="train">{{item.trainNo}} · {{item.departStation}} → {{item.arriveStation}}</view>
+    <view class="line">出行日期：{{item.travelDate}}　座位：{{item.seatNo || '待定'}}</view>
+    <view class="line">联系人：{{item.contactName}} {{item.contactPhone}}</view>
+  </view>
+</view>

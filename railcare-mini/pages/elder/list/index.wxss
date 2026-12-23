@@ -1,0 +1,8 @@
+.elder .top { display: flex; justify-content: space-between; align-items: center; }
+.elder .name { font-size: 34rpx; font-weight: 700; }
+.elder .mobility { font-size: 24rpx; color: #1677ff; background: #e8f1ff; padding: 4rpx 14rpx; border-radius: 8rpx; }
+.elder .line { color: #666; font-size: 26rpx; margin-top: 8rpx; }
+.empty { text-align: center; padding: 60rpx 0; }
+.empty-text { font-size: 32rpx; color: #666; }
+.empty-sub { font-size: 26rpx; color: #999; margin-top: 8rpx; }
+.bottom-bar { padding: 24rpx 32rpx 40rpx; }

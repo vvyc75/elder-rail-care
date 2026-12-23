@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="steps">
+    <view class="step {{step >= index ? 'active' : ''}}" wx:for="{{steps}}" wx:key="*this">
+      <view class="dot">{{index + 1}}</view>
+      <view class="step-name">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 第 1 步：选择档案 -->
+  <block wx:if="{{step === 0}}">
+    <view class="card">
+      <view class="section-title">选择老人档案</view>
+      <view class="elder-item {{form.elderId === item.id ? 'selected' : ''}}"
+            wx:for="{{elders}}" wx:key="id" data-id="{{item.id}}" bindtap="selectElder">
+        <view>
+          <view class="e-name">{{item.name}}</view>
+          <view class="e-sub">{{item.idCard}} · {{item.mobility}}</view>
+        </view>
+        <view class="check" wx:if="{{form.elderId === item.id}}">✓</view>
+      </view>
+      <view class="empty" wx:if="{{elders.length === 0}}">
+        <view>还没有档案，先去建立一份</view>
+        <view class="link" bindtap="goCreate">去建档案 ›</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 第 2 步：出行信息 -->
+  <block wx:if="{{step === 1}}">
+    <view class="card">
+      <view class="section-title">出行信息</view>
+      <view class="field">
+        <view class="label"><text class="req">*</text> 车次</view>
+        <input class="input" model:value="{{form.trainNo}}" placeholder="如 G1234（G/D 开头）" />
+        <view class="hint">格式提示：G 或 D 开头，后接 1-4 位数字</view>
+      </view>
+      <view class="field">
+        <view class="label"><text class="req">*</text> 出发站</view>
+        <input class="input" model:value="{{form.departStation}}" placeholder="如 广州南" />
+      </view>
+      <view class="field">
+        <view class="label"><text class="req">*</text> 到达站</view>
+        <input class="input" model:value="{{form.arriveStation}}" placeholder="如 武汉" />
+      </view>
+      <view class="field">
+        <view class="label"><text class="req">*</text> 出行日期</view>
+        <picker mode="date" value="{{form.travelDate}}" start="{{today}}" bindchange="onDate">
+          <view class="picker">{{form.travelDate || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="label">座位号（选填）</view>
+        <input class="input" model:value="{{form.seatNo}}" placeholder="如 8车12A" />
+      </view>
+    </view>
+  </block>
+
+  <!-- 第 3 步：联系人 -->
+  <block wx:if="{{step === 2}}">
+    <view class="card">
+      <view class="section-title">家属联系人</view>
+      <view class="field">
+        <view class="label"><text class="req">*</text> 联系人姓名</view>
+        <input class="input" model:value="{{form.contactName}}" placeholder="请输入姓名" />
+      </view>
+      <view class="field">
+        <view class="label"><text class="req">*</text> 联系电话</view>
+        <input class="input {{errorField === 'contactPhone' ? 'error' : ''}}"
+               type="number" model:value="{{form.contactPhone}}"
+               placeholder="11 位手机号" maxlength="11" bindinput="clearError" />
+        <view class="error-text" wx:if="{{errorField === 'contactPhone'}}">手机号格式不正确，请填写 11 位手机号</view>
+      </view>
+      <view class="hint">用于接收审核结果与紧急告警，请确保号码可接通</view>
+    </view>
+  </block>
+
+  <!-- 第 4 步：预览提交 -->
+  <block wx:if="{{step === 3}}">
+    <view class="card">
+      <view class="section-title">信息预览</view>
+      <view class="row"><view class="label">老人</view><view class="value">{{elderName}}</view></view>
+      <view class="row"><view class="label">车次</view><view class="value">{{form.trainNo}}</view></view>
+      <view class="row"><view class="label">区间</view><view class="value">{{form.departStation}} → {{form.arriveStation}}</view></view>
+      <view class="row"><view class="label">日期</view><view class="value">{{form.travelDate}}</view></view>
+      <view class="row"><view class="label">座位</view><view class="value">{{form.seatNo || '未填写'}}</view></view>
+      <view class="row"><view class="label">联系人</view><view class="value">{{form.contactName}} {{form.contactPhone}}</view></view>
+    </view>
+    <view class="notice">提交后由车站工作人员审核，审核结果将通过消息通知告知</view>
+  </block>
+
+  <view class="bottom-bar">
+    <view class="btn-ghost half" wx:if="{{step > 0}}" bindtap="prev">上一步</view>
+    <view class="btn-primary half" wx:if="{{step < 3}}" bindtap="next">下一步</view>
+    <view class="btn-primary half" wx:else bindtap="submit" loading="{{submitting}}">提交申请</view>
+  </view>
+</view>

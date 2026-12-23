@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>老年旅客看护 · 家属端</title>
+<style>
+  :root{
+    --blue:#1677ff; --blue-d:#0958d9; --text:#1f2329; --sub:#8a919f;
+    --bg:#f4f6fa; --line:#e8ecf2; --red:#e5484d; --green:#16a34a; --orange:#d97706;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#e9edf3;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);font-size:16px;line-height:1.5}
+  .phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative;box-shadow:0 0 30px rgba(0,0,0,.08)}
+  .statusbar{height:28px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;color:#333;flex:0 0 auto}
+  .navbar{height:48px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .navbar .title{font-size:17px;font-weight:600}
+  .navbar .back{position:absolute;left:8px;top:0;height:48px;display:flex;align-items:center;padding:0 10px;font-size:22px;color:#333;cursor:pointer}
+  .content{flex:1 1 auto;overflow-y:auto;padding-bottom:70px}
+  .tabbar{position:sticky;bottom:0;height:56px;background:#fff;border-top:1px solid var(--line);display:flex;flex:0 0 auto}
+  .tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#9aa1ad;cursor:pointer;gap:2px}
+  .tabbar .tab .ic{font-size:19px;line-height:1}
+  .tabbar .tab.on{color:var(--blue);font-weight:600}
+
+  .hero{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;padding:26px 20px 30px}
+  .hero h1{margin:0 0 6px;font-size:23px;letter-spacing:1px}
+  .hero p{margin:0;font-size:14px;opacity:.9}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px}
+  .entry{background:#fff;border-radius:14px;padding:18px 14px;box-shadow:0 2px 8px rgba(15,40,80,.06);cursor:pointer;transition:.15s}
+  .entry:active{transform:scale(.97)}
+  .entry .ic{font-size:26px}
+  .entry .nm{font-size:16px;font-weight:600;margin-top:8px}
+  .entry .ds{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.4}
+
+  .card{background:#fff;border-radius:14px;margin:12px;padding:16px;box-shadow:0 1px 4px rgba(15,40,80,.05)}
+  .card.urgent{border-left:5px solid var(--red);background:#fff5f5}
+  .urgent-t{font-size:15px;font-weight:700;color:var(--red);margin-bottom:6px}
+  .urgent-c{font-size:15px;margin-bottom:4px}
+  .urgent-time{font-size:12px;color:var(--sub)}
+  .tip{font-size:12px;color:var(--sub);text-align:center;padding:10px 24px 24px}
+
+  .sec-title{font-size:14px;color:var(--sub);margin:16px 20px 6px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .k{font-size:14px;color:var(--sub);flex:0 0 auto}
+  .row .v{font-size:15px;text-align:right;word-break:break-all}
+  .row input,.row select{flex:1;border:none;outline:none;font-size:16px;text-align:right;background:transparent;color:var(--text);min-width:0}
+  .error input,.error select{color:var(--red)}
+  .error-tip{font-size:12px;color:var(--red);text-align:right;margin-top:4px}
+
+  .btn{display:block;width:100%;height:50px;line-height:50px;text-align:center;border-radius:12px;font-size:17px;font-weight:600;border:none;cursor:pointer;background:var(--blue);color:#fff}
+  .btn:active{background:var(--blue-d)}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid #cfe0ff}
+  .btn.small{height:40px;line-height:40px;font-size:15px}
+  .btn:disabled{background:#c9d3e0}
+  .btn-wrap{padding:16px 16px 24px}
+
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;font-weight:600}
+  .t-PENDING_REVIEW{background:#fff4e5;color:#b45309}
+  .t-APPROVED{background:#e8f0ff;color:#1d4ed8}
+  .t-IN_STATION{background:#e6f7ff;color:#0e7490}
+  .t-IN_TRIP{background:#ecfdf5;color:#047857}
+  .t-COMPLETED{background:#f1f2f4;color:#4b5563}
+  .t-TERMINATED{background:#fee2e2;color:#b91c1c}
+
+  .order-item{background:#fff;border-radius:14px;margin:12px;padding:14px 16px;box-shadow:0 1px 4px rgba(15,40,80,.05);cursor:pointer}
+  .order-item .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .order-item .no{font-size:12px;color:var(--sub)}
+  .order-item .main{font-size:17px;font-weight:600}
+  .order-item .sub{font-size:13px;color:var(--sub);margin-top:4px}
+
+  .tabs{display:flex;background:#fff;padding:0 6px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tabs .tab{flex:0 0 auto;padding:12px 12px;font-size:14px;color:var(--sub);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+  .tabs .tab.on{color:var(--blue);font-weight:600;border-bottom-color:var(--blue)}
+
+  .msg{background:#fff;border-radius:12px;margin:10px 12px;padding:14px 16px;position:relative;box-shadow:0 1px 4px rgba(15,40,80,.05);cursor:pointer}
+  .msg.urgent{border-left:4px solid var(--red);background:#fffafa}
+  .msg .t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .msg .c{font-size:14px;color:#4b5563;margin-top:6px}
+  .msg .tm{font-size:12px;color:var(--sub);margin-top:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+
+  .timeline{padding:6px 0 0}
+  .tl-item{display:flex;gap:12px;padding:0 0 18px;position:relative}
+  .tl-item:not(:last-child):before{content:"";position:absolute;left:7px;top:18px;bottom:0;width:2px;background:var(--line)}
+  .tl-dot{width:16px;height:16px;border-radius:50%;background:#cbd5e1;flex:0 0 auto;margin-top:3px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+  .tl-dot.alert{background:var(--red)}
+  .tl-dot.ok{background:var(--green)}
+  .tl-main{flex:1}
+  .tl-title{font-size:15px;font-weight:600}
+  .tl-title.alert{color:var(--red)}
+  .tl-content{font-size:14px;color:#4b5563;margin-top:3px}
+  .tl-time{font-size:12px;color:var(--sub);margin-top:4px}
+
+  .steps{display:flex;gap:6px;padding:14px 16px 0}
+  .steps .s{flex:1;text-align:center;font-size:12px;color:#9aa1ad}
+  .steps .s .bar{height:4px;border-radius:4px;background:#dfe5ee;margin-bottom:6px}
+  .steps .s.on{color:var(--blue);font-weight:600}
+  .steps .s.on .bar{background:var(--blue)}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--sub);font-size:14px}
+  .loading{text-align:center;padding:60px 20px;color:var(--sub);font-size:14px}
+  .toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:99;max-width:70%;text-align:center}
+  .radio{width:20px;height:20px;border-radius:50%;border:2px solid #cfd6e0;flex:0 0 auto}
+  .radio.on{border-color:var(--blue);background:radial-gradient(circle,var(--blue) 0 45%,#fff 46% 100%)}
+  .toast.hide{display:none}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span id="sb-time">9:41</span><span>●●● 5G ▮</span></div>
+  <div class="navbar"><div class="back" id="nav-back" style="display:none">‹</div><div class="title" id="nav-title">老年旅客看护</div></div>
+  <div class="content" id="content"></div>
+  <div class="tabbar" id="tabbar"></div>
+</div>
+<div class="toast hide" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'http://' + (location.hostname || '127.0.0.1') + ':8081/api';
+
+  var STATUS = {
+    PENDING_REVIEW: '待审核', APPROVED: '审核通过', IN_STATION: '站内看护中',
+    IN_TRIP: '行程进行中', COMPLETED: '行程完成', TERMINATED: '异常终止'
+  };
+  var EVENT = {
+    SUBMIT: '提交申请', APPROVED: '审核通过', IN_STATION: '进站候车', IN_TRIP: '行程开始',
+    PATROL: '巡视记录', ABNORMAL: '异常事件', COMPLETED: '行程完成', TERMINATED: '异常终止'
+  };
+
+  var S = {
+    phone: localStorage.getItem('rc_phone') || '13900001111',
+    openid: localStorage.getItem('rc_openid') || '',
+    token: localStorage.getItem('rc_token') || '',
+    view: 'home',
+    stack: [],
+    elders: [],
+    orders: [],
+    messages: [],
+    orderStatus: '',
+    detail: null,
+    apply: { step: 1, elderId: null, trainNo: '', departStation: '', arriveStation: '',
+               travelDate: '', seatNo: '', contactName: '', contactPhone: '', errorField: '' },
+    elderForm: { idCard: '', name: '', gender: 1, birthDate: '', phone: '', medicalHistory: '', allergy: '', mobility: '可自主行走' },
+    toastTimer: null
+  };
+
+  var $content = document.getElementById('content');
+  var $title = document.getElementById('nav-title');
+  var $back = document.getElementById('nav-back');
+  var $tabbar = document.getElementById('tabbar');
+  var $toast = document.getElementById('toast');
+
+  /* ---------- 基础工具 ---------- */
+  function toast(msg) {
+    $toast.textContent = msg;
+    $toast.classList.remove('hide');
+    clearTimeout(S.toastTimer);
+    S.toastTimer = setTimeout(function () { $toast.classList.add('hide'); }, 2200);
+  }
+
+  function api(path, opt) {
+    opt = opt || {};
+    var headers = { 'Content-Type': 'application/json' };
+    if (S.token) headers.token = S.token;
+    return fetch(API + path, {
+      method: opt.method || 'GET',
+      headers: headers,
+      body: opt.body ? JSON.stringify(opt.body) : undefined
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res && res.code === 0) return res.data;
+      throw new Error((res && res.msg) || '请求失败');
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function login(phone) {
+    return api('/auth/family/login', { method: 'POST', body: { phone: phone } }).then(function (d) {
+      S.openid = d.openid; S.token = d.token; S.phone = phone;
+      localStorage.setItem('rc_openid', d.openid);
+      localStorage.setItem('rc_token', d.token);
+      localStorage.setItem('rc_phone', phone);
+      return d;
+    });
+  }
+
+  function needLogin() {
+    if (S.openid) return Promise.resolve();
+    return login(S.phone).catch(function (e) { toast(e.message); throw e; });
+  }
+
+  /* ---------- 路由 ---------- */
+  var TITLES = {
+    home: '老年旅客看护', elders: '老人档案', elderNew: '新建老人档案', apply: '提交看护申请',
+    orders: '我的看护订单', detail: '订单详情', messages: '消息通知', mine: '我的'
+  };
+
+  function go(view, opts) {
+    if (opts && opts.push !== false && view !== S.view) S.stack.push(S.view);
+    S.view = view;
+    render();
+  }
+
+  function back() {
+    S.view = S.stack.pop() || 'home';
+    render();
+  }
+
+  function render() {
+    $title.textContent = TITLES[S.view] || '老年旅客看护';
+    var isTabPage = ['home', 'orders', 'messages', 'mine'].indexOf(S.view) !== -1;
+    $back.style.display = isTabPage ? 'none' : 'flex';
+    $tabbar.style.display = isTabPage ? 'flex' : 'none';
+    if (isTabPage) {
+      $tabbar.innerHTML = [
+        ['home', '🏠', '首页'], ['orders', '🎫', '订单'], ['messages', '🔔', '消息'], ['mine', '👤', '我的']
+      ].map(function (t) {
+        return '<div class="tab' + (S.view === t[0] ? ' on' : '') + '" data-go="' + t[0] + '">' +
+          '<span class="ic">' + t[1] + '</span><span>' + t[2] + '</span></div>';
+      }).join('');
+      Array.prototype.forEach.call($tabbar.querySelectorAll('[data-go]'), function (el) {
+        el.onclick = function () { go(el.getAttribute('data-go'), { push: false }); };
+      });
+    }
+    $content.scrollTop = 0;
+    var fn = VIEWS[S.view] || VIEWS.home;
+    fn();
+  }
+
+  /* ---------- 视图 ---------- */
+  var VIEWS = {};
+
+  VIEWS.home = function () {
+    needLogin().then(function () {
+      return Promise.all([
+        api('/messages?openid=' + encodeURIComponent(S.openid)),
+        api('/orders?openid=' + encodeURIComponent(S.openid))
+      ]);
+    }).then(function (r) {
+      S.messages = r[0] || [];
+      S.orders = r[1] || [];
+      var urgent = S.messages.filter(function (m) { return m.level === 1 && m.readFlag === 0; })[0];
+      var active = S.orders.filter(function (o) { return o.status !== 'COMPLETED' && o.status !== 'TERMINATED'; })[0];
+      $content.innerHTML =
+        '<div class="hero"><h1>高铁老人出行看护</h1><p>家属远程监护 · 车站与列车全程照看</p></div>' +
+        (urgent ? '<div class="card urgent"><div class="urgent-t">🚨 紧急告警</div><div class="urgent-c">' +
+          esc(urgent.title) + '</div><div class="urgent-time">' + esc(urgent.createdAt) + '</div></div>' : '') +
+        (active ? '<div class="card" data-detail="' + esc(active.orderNo) + '" style="cursor:pointer">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<div><div style="font-size:16px;font-weight:600">' + esc(active.trainNo) + ' · ' +
+          esc(active.departStation || '') + ' → ' + esc(active.arriveStation || '') + '</div>' +
+          '<div style="font-size:13px;color:#8a919f;margin-top:4px">' + esc(active.travelDate) + ' 出发</div></div>' +
+          '<span class="tag t-' + active.status + '">' + (STATUS[active.status] || active.status) + '</span></div></div>' : '') +
+        '<div class="grid">' +
+          entry('apply', '📝', '提交看护申请', '四步填写，可复用老人档案') +
+          entry('orders', '🎫', '我的看护订单', '查看进度与看护时间线') +
+          entry('messages', '🔔', '消息通知', '审核结果与紧急告警') +
+          entry('elders', '👵', '老人档案', '一次建立，以后直接选用') +
+        '</div>' +
+        '<div class="tip">老人无需使用手机，全程由家属与工作人员完成</div>';
+      bindCommon();
+    }).catch(showError);
+  };
+
+  function entry(view, ic, nm, ds) {
+    return '<div class="entry" data-go="' + view + '"><div class="ic">' + ic + '</div>' +
+      '<div class="nm">' + nm + '</div><div class="ds">' + ds + '</div></div>';
+  }
+
+  VIEWS.elders = function () {
+    needLogin().then(function () {
+      return api('/elders?openid=' + encodeURIComponent(S.openid));
+    }).then(function (list) {
+      S.elders = list || [];
+      if (!S.elders.length) {
+        $content.innerHTML = '<div class="empty">还没有老人档案<br><br>先建一份，后面申请时直接选</div>' +
+          '<div class="btn-wrap"><button class="btn" data-go="elderNew">新建老人档案</button></div>';
+      } else {
+        $content.innerHTML = S.elders.map(function (e) {
+          return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center">' +
+            '<div style="font-size:18px;font-weight:600">' + esc(e.name) +
+            '<span style="font-size:13px;color:#8a919f;font-weight:400;margin-left:8px">' +
+            (e.gender === 1 ? '男' : '女') + ' · ' + esc(e.birthDate || '') + '</span></div></div>' +
+            '<div class="row"><span class="k">身份证</span><span class="v">' + maskId(e.idCard) + '</span></div>' +
+            '<div class="row"><span class="k">联系电话</span><span class="v">' + esc(e.phone || '—') + '</span></div>' +
+            '<div class="row"><span class="k">行动能力</span><span class="v">' + esc(e.mobility || '—') + '</span></div>' +
+            '<div class="row"><span class="k">病史</span><span class="v">' + esc(e.medicalHistory || '无') + '</span></div>' +
+            '<div class="row"><span class="k">过敏</span><span class="v">' + esc(e.allergy || '无') + '</span></div></div>';
+        }).join('') + '<div class="btn-wrap"><button class="btn ghost" data-go="elderNew">＋ 新建老人档案</button></div>';
+      }
+      bindCommon();
+    }).catch(showError);
+  };
+
+  function maskId(id) {
+    if (!id) return '—';
+    return id.slice(0, 6) + '********' + id.slice(-4);
+  }
+
+  VIEWS.elderNew = function () {
+    var f = S.elderForm;
+    $content.innerHTML =
+      '<div class="card">' +
+        row('姓名', '<input data-f="name" value="' + esc(f.name) + '" placeholder="请输入老人姓名">') +
+        row('身份证号', '<input data-f="idCard" value="' + esc(f.idCard) + '" placeholder="18 位身份证号">') +
+        row('性别', '<select data-f="gender"><option value="1"' + (f.gender === 1 ? ' selected' : '') + '>男</option>' +
+          '<option value="0"' + (f.gender === 0 ? ' selected' : '') + '>女</option></select>') +
+        row('出生日期', '<input type="date" data-f="birthDate" value="' + esc(f.birthDate) + '">') +
+        row('联系电话', '<input data-f="phone" value="' + esc(f.phone) + '" placeholder="选填">') +
+        row('行动能力', '<select data-f="mobility">' +
+          ['可自主行走', '需搀扶', '需轮椅'].map(function (v) {
+            return '<option' + (f.mobility === v ? ' selected' : '') + '>' + v + '</option>';
+          }).join('') + '</select>') +
+        row('既往病史', '<input data-f="medicalHistory" value="' + esc(f.medicalHistory) + '" placeholder="如：高血压、糖尿病">') +
+        row('过敏史', '<input data-f="allergy" value="' + esc(f.allergy) + '" placeholder="如：青霉素过敏">') +
+      '</div>' +
+      '<div class="btn-wrap"><button class="btn" id="save-elder">保存档案</button></div>';
+
+    bindFields();
+    document.getElementById('save-elder').onclick = function () {
+      var body = {
+        idCard: f.idCard.trim(), name: f.name.trim(), gender: Number(f.gender),
+        birthDate: f.birthDate || null, phone: f.phone.trim(),
+        medicalHistory: f.medicalHistory.trim(), allergy: f.allergy.trim(),
+        mobility: f.mobility, familyOpenid: S.openid
+      };
+      if (!body.name) return toast('请填写姓名');
+      if (!/^\d{17}[\dXx]$/.test(body.idCard)) return toast('身份证号格式不正确');
+      api('/elders', { method: 'POST', body: body }).then(function () {
+        toast('档案已保存');
+        S.elderForm = { idCard: '', name: '', gender: 1, birthDate: '', phone: '', medicalHistory: '', allergy: '', mobility: '可自主行走' };
+        setTimeout(function () { go('elders'); }, 600);
+      }).catch(function (e) { toast(e.message); });
+    };
+  };
+
+  VIEWS.apply = function () {
+    if (!S.elders.length) {
+      needLogin().then(function () { return api('/elders?openid=' + encodeURIComponent(S.openid)); })
+        .then(function (list) {
+          S.elders = list || [];
+          if (!S.elders.length) {
+            $content.innerHTML = '<div class="empty">请先建立老人档案，再来提交申请</div>' +
+              '<div class="btn-wrap"><button class="btn" data-go="elderNew">新建老人档案</button></div>';
+            bindCommon();
+            return;
+          }
+          drawApply();
+        }).catch(showError);
+      return;
+    }
+    drawApply();
+  };
+
+  function drawApply() {
+    var a = S.apply;
+    var steps = ['选择老人', '出行信息', '联系人', '确认提交'];
+    var html = '<div class="steps">' + steps.map(function (s, i) {
+      return '<div class="s' + (a.step === i + 1 ? ' on' : '') + '"><div class="bar"></div>' + s + '</div>';
+    }).join('') + '</div>';
+
+    if (a.step === 1) {
+      html += '<div class="card">' + S.elders.map(function (e) {
+        return '<div class="row" data-elder="' + e.id + '" style="cursor:pointer">' +
+          '<div style="text-align:left"><div style="font-size:16px;font-weight:600">' + esc(e.name) + '</div>' +
+          '<div style="font-size:12px;color:#8a919f">' + (e.gender === 1 ? '男' : '女') + ' · ' + esc(e.mobility || '') + '</div></div>' +
+          '<div class="radio' + (a.elderId === e.id ? ' on' : '') + '"></div></div>';
+      }).join('') + '</div><div class="btn-wrap"><button class="btn" id="next">下一步</button></div>';
+    } else if (a.step === 2) {
+      html += '<div class="card">' +
+        row('车次', '<input data-a="trainNo" value="' + esc(a.trainNo) + '" placeholder="如 G1234" class="' + err(a, 'trainNo') + '">') +
+        row('出发站', '<input data-a="departStation" value="' + esc(a.departStation) + '" placeholder="如 广州南">') +
+        row('到达站', '<input data-a="arriveStation" value="' + esc(a.arriveStation) + '" placeholder="如 武汉">') +
+        row('出行日期', '<input type="date" data-a="travelDate" value="' + esc(a.travelDate) + '" min="' + today() + '" class="' + err(a, 'travelDate') + '">') +
+        row('座位号', '<input data-a="seatNo" value="' + esc(a.seatNo) + '" placeholder="如 8车12A">') +
+        '</div>' + (a.errorField ? '<div class="error-tip" style="padding:0 20px 10px">' + esc(a.errorField) + '</div>' : '') +
+        '<div class="btn-wrap"><button class="btn" id="next">下一步</button></div>';
+    } else if (a.step === 3) {
+      html += '<div class="card">' +
+        row('联系人', '<input data-a="contactName" value="' + esc(a.contactName) + '" placeholder="您的称呼">') +
+        row('手机号', '<input data-a="contactPhone" value="' + esc(a.contactPhone) + '" placeholder="11 位手机号" class="' + err(a, 'contactPhone') + '">') +
+        '</div>' + (a.errorField ? '<div class="error-tip" style="padding:0 20px 10px">' + esc(a.errorField) + '</div>' : '') +
+        '<div class="btn-wrap"><button class="btn" id="next">下一步</button></div>';
+    } else {
+      var elder = S.elders.filter(function (e) { return e.id === a.elderId; })[0] || {};
+      html += '<div class="card">' +
+        row('老人', esc(elder.name)) + row('车次', esc(a.trainNo)) +
+        row('行程', esc(a.departStation) + ' → ' + esc(a.arriveStation)) +
+        row('日期', esc(a.travelDate)) + row('座位', esc(a.seatNo) || '—') +
+        row('联系人', esc(a.contactName) + ' ' + esc(a.contactPhone)) + '</div>' +
+        '<div class="tip" style="padding-bottom:4px">提交后由车站工作人员审核，审核通过即可安排看护</div>' +
+        '<div class="btn-wrap"><button class="btn" id="submit">确认提交</button></div>';
+    }
+    $content.innerHTML = html;
+    bindCommon();
+    bindFields();
+
+    if (a.step === 1) {
+      Array.prototype.forEach.call($content.querySelectorAll('[data-elder]'), function (el) {
+        el.onclick = function () {
+          S.apply.elderId = Number(el.getAttribute('data-elder'));
+          drawApply();
+        };
+      });
+    }
+
+    var next = document.getElementById('next');
+    if (next) next.onclick = applyNext;
+    var submit = document.getElementById('submit');
+    if (submit) submit.onclick = applySubmit;
+  }
+
+  function err(a, field) { return a.errorField && a.errorField.indexOf(field) === -1 ? '' : ''; }
+
+  function applyNext() {
+    var a = S.apply;
+    a.errorField = '';
+    if (a.step === 1) {
+      if (!a.elderId) return toast('请选择老人档案');
+      a.step = 2;
+    } else if (a.step === 2) {
+      if (!/[GD]\d{1,4}/.test(a.trainNo.trim())) { a.errorField = '车次格式不正确，例如 G1234'; drawApply(); return; }
+      if (!a.travelDate) { a.errorField = '请选择出行日期'; drawApply(); return; }
+      if (a.travelDate < today()) { a.errorField = '出行日期不能早于今天'; drawApply(); return; }
+      a.step = 3;
+    } else {
+      if (!a.contactName.trim()) { a.errorField = '请填写联系人'; drawApply(); return; }
+      if (!/^1[3-9]\d{9}$/.test(a.contactPhone.trim())) { a.errorField = '手机号格式不正确'; drawApply(); return; }
+      a.step = 4;
+    }
+    drawApply();
+  }
+
+  function applySubmit() {
+    var a = S.apply;
+    var btn = document.getElementById('submit');
+    btn.disabled = true;
+    api('/orders', {
+      method: 'POST',
+      body: {
+        openid: S.openid, elderId: a.elderId, trainNo: a.trainNo.trim(),
+        departStation: a.departStation.trim(), arriveStation: a.arriveStation.trim(),
+        travelDate: a.travelDate, seatNo: a.seatNo.trim(),
+        contactName: a.contactName.trim(), contactPhone: a.contactPhone.trim()
+      }
+    }).then(function (d) {
+      toast('提交成功，工单号 ' + d.orderNo);
+      S.apply = { step: 1, elderId: null, trainNo: '', departStation: '', arriveStation: '',
+                  travelDate: '', seatNo: '', contactName: '', contactPhone: '', errorField: '' };
+      setTimeout(function () { go('orders'); }, 900);
+    }).catch(function (e) {
+      btn.disabled = false;
+      toast(e.message);
+    });
+  }
+
+  VIEWS.orders = function () {
+    needLogin().then(function () {
+      return api('/orders?openid=' + encodeURIComponent(S.openid) +
+        (S.orderStatus ? '&status=' + S.orderStatus : ''));
+    }).then(function (list) {
+      S.orders = list || [];
+      var tabs = [['', '全部'], ['PENDING_REVIEW', '待审核'], ['APPROVED', '已通过'],
+                  ['IN_STATION', '站内'], ['IN_TRIP', '行程中'], ['COMPLETED', '已完成'], ['TERMINATED', '已终止']];
+      var html = '<div class="tabs">' + tabs.map(function (t) {
+        return '<div class="tab' + (S.orderStatus === t[0] ? ' on' : '') + '" data-st="' + t[0] + '">' + t[1] + '</div>';
+      }).join('') + '</div>';
+
+      if (!S.orders.length) {
+        html += '<div class="empty">暂无相关订单</div>';
+      } else {
+        html += S.orders.map(orderCard).join('');
+      }
+      html += '<div class="btn-wrap"><button class="btn ghost" data-go="apply">＋ 提交新的看护申请</button></div>';
+      $content.innerHTML = html;
+
+      Array.prototype.forEach.call($content.querySelectorAll('[data-st]'), function (el) {
+        el.onclick = function () { S.orderStatus = el.getAttribute('data-st'); VIEWS.orders(); };
+      });
+      bindCommon();
+    }).catch(showError);
+  };
+
+  function orderCard(o) {
+    return '<div class="order-item" data-detail="' + esc(o.orderNo) + '">' +
+      '<div class="top"><span class="no">' + esc(o.orderNo) + '</span>' +
+      '<span class="tag t-' + o.status + '">' + (STATUS[o.status] || o.status) + '</span></div>' +
+      '<div class="main">' + esc(o.trainNo) + '　' + esc(o.departStation || '') + ' → ' + esc(o.arriveStation || '') + '</div>' +
+      '<div class="sub">' + esc(o.travelDate) + ' 出发 · 座位 ' + esc(o.seatNo || '待定') + '</div>' +
+      (o.rejectReason ? '<div class="sub" style="color:#b91c1c">驳回原因：' + esc(o.rejectReason) + '</div>' : '') +
+      '</div>';
+  }
+
+  VIEWS.detail = function () {
+    var no = S.detailNo;
+    if (!no) return go('orders');
+    api('/orders/' + encodeURIComponent(no)).then(function (d) {
+      S.detail = d;
+      var o = d.order, e = d.elder || {};
+      var canCall = ['IN_STATION', 'IN_TRIP', 'APPROVED'].indexOf(o.status) !== -1;
+      var html = '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+        '<div style="font-size:18px;font-weight:600">' + esc(o.trainNo) + '</div>' +
+        '<span class="tag t-' + o.status + '">' + (d.statusLabel || STATUS[o.status]) + '</span></div>' +
+        row('工单号', esc(o.orderNo)) + row('行程', esc(o.departStation || '') + ' → ' + esc(o.arriveStation || '')) +
+        row('出行日期', esc(o.travelDate)) + row('座位', esc(o.seatNo || '—')) +
+        row('老人', esc(e.name || '—') + (e.mobility ? ' · ' + esc(e.mobility) : '')) +
+        row('联系人', esc(o.contactName) + ' ' + esc(o.contactPhone)) +
+        (o.rejectReason ? row('驳回原因', '<span style="color:#b91c1c">' + esc(o.rejectReason) + '</span>') : '') +
+        '</div>' +
+        (canCall ? '<div class="btn-wrap" style="padding-top:0"><button class="btn ghost small" id="call">📞 联系随车工作人员</button></div>' : '') +
+        '<div class="sec-title">看护时间线</div>' +
+        '<div class="card"><div class="timeline">' +
+        (d.events || []).slice().reverse().map(function (ev) {
+          var cls = ev.level === 1 ? ' alert' : (ev.eventType === 'COMPLETED' ? ' ok' : '');
+          return '<div class="tl-item"><div class="tl-dot' + (ev.level === 1 ? ' alert' : (ev.eventType === 'COMPLETED' ? ' ok' : '')) + '"></div>' +
+            '<div class="tl-main"><div class="tl-title' + cls + '">' + (EVENT[ev.eventType] || ev.eventType) + '</div>' +
+            '<div class="tl-content">' + esc(ev.content || '') + '</div>' +
+            '<div class="tl-time">' + esc(ev.createdAt) + (ev.operator ? ' · ' + esc(ev.operator) : '') + '</div></div></div>';
+        }).join('') + '</div></div>' +
+        '<div class="btn-wrap"><button class="btn ghost small" id="refresh">↻ 刷新进度</button></div>';
+      $content.innerHTML = html;
+
+      var call = document.getElementById('call');
+      if (call) call.onclick = function () { toast('车站值班电话 020-12306（演示）'); };
+      document.getElementById('refresh').onclick = function () { VIEWS.detail(); toast('已刷新'); };
+    }).catch(showError);
+  };
+
+  VIEWS.messages = function () {
+    needLogin().then(function () {
+      return api('/messages?openid=' + encodeURIComponent(S.openid));
+    }).then(function (list) {
+      S.messages = list || [];
+      if (!S.messages.length) {
+        $content.innerHTML = '<div class="empty">暂时没有消息<br>审核结果与紧急告警都会推到这里</div>';
+        return;
+      }
+      $content.innerHTML = S.messages.map(function (m) {
+        return '<div class="msg' + (m.level === 1 ? ' urgent' : '') + '" data-mid="' + m.id + '" data-order="' + esc(m.orderNo || '') + '">' +
+          '<div class="t">' + (m.readFlag === 0 ? '<span class="dot"></span>' : '') + esc(m.title) + '</div>' +
+          '<div class="c">' + esc(m.content) + '</div>' +
+          '<div class="tm">' + esc(m.createdAt) + '</div></div>';
+      }).join('');
+      Array.prototype.forEach.call($content.querySelectorAll('[data-mid]'), function (el) {
+        el.onclick = function () {
+          var id = el.getAttribute('data-mid');
+          var orderNo = el.getAttribute('data-order');
+          api('/messages/' + id + '/read', { method: 'POST' }).catch(function () {});
+          el.querySelector('.dot') && el.querySelector('.dot').remove();
+          if (orderNo) { S.detailNo = orderNo; go('detail'); }
+        };
+      });
+    }).catch(showError);
+  };
+
+  VIEWS.mine = function () {
+    $content.innerHTML = '<div class="card" style="text-align:center;padding:26px">' +
+      '<div style="font-size:44px">👤</div>' +
+      '<div style="font-size:18px;font-weight:600;margin-top:8px">家属账号</div>' +
+      '<div style="font-size:13px;color:#8a919f;margin-top:4px">当前演示手机号 ' + esc(S.phone) + '</div></div>' +
+      '<div class="card">' + row('openid', '<span style="font-size:12px;color:#8a919f">' + esc(S.openid || '未登录') + '</span>') +
+      row('接口地址', '<span style="font-size:12px;color:#8a919f">' + esc(API) + '</span>') + '</div>' +
+      '<div class="card"><div class="row"><span class="k">切换演示手机号</span>' +
+      '<input id="phone-input" value="' + esc(S.phone) + '" style="text-align:right"></div>' +
+      '<div style="padding-top:12px"><button class="btn small" id="switch">切换并重新登录</button></div></div>' +
+      '<div class="tip">本页面为演示版，与小程序功能一致</div>';
+
+    document.getElementById('switch').onclick = function () {
+      var p = document.getElementById('phone-input').value.trim();
+      if (!/^1[3-9]\d{9}$/.test(p)) return toast('手机号格式不正确');
+      login(p).then(function () { toast('已切换为 ' + p); setTimeout(function () { go('home'); }, 600); })
+        .catch(function (e) { toast(e.message); });
+    };
+  };
+
+  function row(k, v) {
+    return '<div class="row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+
+  function bindCommon() {
+    Array.prototype.forEach.call($content.querySelectorAll('[data-go]'), function (el) {
+      el.onclick = function () { go(el.getAttribute('data-go')); };
+    });
+    Array.prototype.forEach.call($content.querySelectorAll('[data-detail]'), function (el) {
+      el.onclick = function () { S.detailNo = el.getAttribute('data-detail'); go('detail'); };
+    });
+  }
+
+  function bindFields() {
+    Array.prototype.forEach.call($content.querySelectorAll('[data-f]'), function (el) {
+      el.oninput = el.onchange = function () { S.elderForm[el.getAttribute('data-f')] = el.value; };
+    });
+    Array.prototype.forEach.call($content.querySelectorAll('[data-a]'), function (el) {
+      el.oninput = el.onchange = function () { S.apply[el.getAttribute('data-a')] = el.value; };
+    });
+  }
+
+  function showError(e) {
+    $content.innerHTML = '<div class="empty">加载失败：' + esc(e.message) +
+      '<br><br>请确认后端已启动（8081）<br><br>' +
+      '<button class="btn ghost small" id="retry" style="width:160px;margin:0 auto">重试</button></div>';
+    var r = document.getElementById('retry');
+    if (r) r.onclick = render;
+  }
+
+  $back.onclick = back;
+
+  // 时钟
+  function tick() {
+    var d = new Date();
+    document.getElementById('sb-time').textContent =
+      d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  login(S.phone).catch(function () {}).then(function () { render(); });
+})();
+</script>
+</body>
+</html>

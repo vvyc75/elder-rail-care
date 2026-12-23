@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="profile">
+    <view class="avatar">家</view>
+    <view class="info">
+      <view class="name">家属账号</view>
+      <view class="phone">{{phone}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="item">
+      <view class="label">当前 openid</view>
+      <view class="value small">{{openid}}</view>
+    </view>
+    <view class="item" bindtap="changePhone">
+      <view class="label">切换演示手机号</view>
+      <view class="value">›</view>
+    </view>
+    <view class="item" bindtap="about">
+      <view class="label">关于系统</view>
+      <view class="value">›</view>
+    </view>
+  </view>
+
+  <view class="tip">本系统面向家属与工作人员，老年旅客无需使用手机</view>
+</view>

@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="status-banner {{statusCls}}">
+    <view class="status-text">{{statusLabel}}</view>
+    <view class="status-sub">工单号 {{order.orderNo}}</view>
+  </view>
+
+  <view class="card">
+    <view class="row"><view class="label">老人</view><view class="value">{{elder.name}}</view></view>
+    <view class="row"><view class="label">车次</view><view class="value">{{order.trainNo}}</view></view>
+    <view class="row"><view class="label">区间</view><view class="value">{{order.departStation}} → {{order.arriveStation}}</view></view>
+    <view class="row"><view class="label">日期</view><view class="value">{{order.travelDate}}</view></view>
+    <view class="row"><view class="label">座位</view><view class="value">{{order.seatNo || '待定'}}</view></view>
+    <view class="row"><view class="label">联系人</view><view class="value">{{order.contactName}} {{order.contactPhone}}</view></view>
+    <view class="row" wx:if="{{order.rejectReason}}">
+      <view class="label">驳回原因</view><view class="value danger">{{order.rejectReason}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">看护时间线</view>
+    <view class="node {{item.level === 1 ? 'danger' : ''}}" wx:for="{{events}}" wx:key="id">
+      <view class="dot"></view>
+      <view class="node-body">
+        <view class="node-title">{{EVENT_LABEL[item.eventType] || item.eventType}}</view>
+        <view class="node-content">{{item.content}}</view>
+        <view class="node-time">{{item.createdAt}} · {{item.operator}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn-primary" bindtap="callStaff">联系车站工作人员</view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: railcare-server
+  # 没指定 profile 时默认走 demo（H2 内存库，免装 MySQL，适合答辩演示）；
+  # 要连 MySQL 开发时启动参数加 --spring.profiles.active=mysql
+  profiles:
+    default: demo
+  datasource:
+    url: jdbc:mysql://localhost:3306/railcare?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${MYSQL_USER:root}
+    # ↓↓↓ 这里改成你自己的 MySQL 密码，或者启动时设置环境变量 MYSQL_PASSWORD ↓↓↓
+    password: ${MYSQL_PASSWORD:12345678}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+
+springdoc:
+  # 生产关闭接口元数据，避免 /v3/api-docs 泄露接口结构
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+knife4j:
+  # 生产/常规模式关闭在线接口文档；仅演示环境（application-demo.yml）开放
+  enable: false
+  setting:
+    language: zh_cn
+
+app:
+  # JWT 签名密钥，正式项目请改掉
+  jwt-secret: railcare-demo-secret-key-0123456789abcdef
+  # 是否强制登录校验，答辩演示先关掉，交作业前可改 true
+  auth-enabled: false
+  wx:
+    # 微信测试号/正式小程序的 AppID 和 Secret，留空则走 mock 登录
+    appid: ""
+    secret: ""

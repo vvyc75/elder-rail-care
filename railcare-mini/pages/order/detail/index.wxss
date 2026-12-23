@@ -1,0 +1,22 @@
+.status-banner { padding: 40rpx 32rpx; color: #fff; }
+.status-text { font-size: 40rpx; font-weight: 700; }
+.status-sub { font-size: 24rpx; opacity: 0.9; margin-top: 6rpx; }
+.t-pending { background: linear-gradient(135deg, #f0a020, #e6a23c); }
+.t-approved { background: linear-gradient(135deg, #409eff, #1677ff); }
+.t-station { background: linear-gradient(135deg, #67c23a, #4caf50); }
+.t-trip { background: linear-gradient(135deg, #67c23a, #4caf50); }
+.t-completed { background: linear-gradient(135deg, #909399, #7d7d7d); }
+.t-terminated { background: linear-gradient(135deg, #f56c6c, #e04b4b); }
+
+.card .row { padding: 12rpx 0; }
+.section-title { font-size: 30rpx; font-weight: 700; margin-bottom: 16rpx; }
+.node { display: flex; padding: 12rpx 0; }
+.dot { width: 18rpx; height: 18rpx; border-radius: 50%; background: #1677ff; margin: 10rpx 20rpx 0 0; flex-shrink: 0; }
+.node.danger .dot { background: #f56c6c; }
+.node-body { flex: 1; border-bottom: 1rpx solid #f5f5f5; padding-bottom: 14rpx; }
+.node-title { font-size: 28rpx; font-weight: 600; }
+.node.danger .node-title { color: #f56c6c; }
+.node-content { font-size: 26rpx; color: #555; margin-top: 4rpx; }
+.node-time { font-size: 22rpx; color: #aaa; margin-top: 4rpx; }
+.danger { color: #f56c6c; }
+.bottom-bar { padding: 24rpx 32rpx 48rpx; }

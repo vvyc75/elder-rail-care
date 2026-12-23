@@ -1,0 +1,9 @@
+.profile { display: flex; align-items: center; background: #1677ff; padding: 50rpx 32rpx; color: #fff; }
+.avatar { width: 100rpx; height: 100rpx; border-radius: 50%; background: rgba(255,255,255,0.25); text-align: center; line-height: 100rpx; font-size: 34rpx; }
+.info { margin-left: 24rpx; }
+.name { font-size: 32rpx; font-weight: 600; }
+.phone { font-size: 24rpx; opacity: 0.9; margin-top: 4rpx; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 26rpx 0; border-bottom: 1rpx solid #f2f2f2; }
+.item:last-child { border-bottom: none; }
+.value.small { font-size: 20rpx; color: #999; max-width: 420rpx; word-break: break-all; text-align: right; }
+.tip { text-align: center; color: #aaa; font-size: 22rpx; margin-top: 40rpx; }

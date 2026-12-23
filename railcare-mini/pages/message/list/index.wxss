@@ -1,0 +1,9 @@
+.msg.urgent { border-left: 8rpx solid #f56c6c; }
+.msg.read { opacity: 0.7; }
+.top { display: flex; align-items: center; }
+.title { font-size: 30rpx; font-weight: 600; flex: 1; }
+.badge { background: #f56c6c; color: #fff; font-size: 20rpx; padding: 2rpx 10rpx; border-radius: 6rpx; margin-left: 8rpx; }
+.dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #f56c6c; margin-left: 10rpx; }
+.content { font-size: 26rpx; color: #555; margin-top: 8rpx; }
+.time { font-size: 22rpx; color: #aaa; margin-top: 8rpx; }
+.empty { text-align: center; color: #999; padding: 60rpx 0; }

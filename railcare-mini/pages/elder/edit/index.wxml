@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <view class="label">姓名 <text class="req">*</text></view>
+      <input class="input" model:value="{{form.name}}" placeholder="请输入老人姓名" />
+    </view>
+    <view class="field">
+      <view class="label">身份证号 <text class="req">*</text></view>
+      <input class="input" model:value="{{form.idCard}}" placeholder="18 位身份证号，一证一档" maxlength="18" />
+    </view>
+    <view class="field">
+      <view class="label">性别</view>
+      <radio-group bindchange="onGender">
+        <label class="radio"><radio value="0" checked="{{form.gender === 0}}" />女</label>
+        <label class="radio"><radio value="1" checked="{{form.gender === 1}}" />男</label>
+      </radio-group>
+    </view>
+    <view class="field">
+      <view class="label">出生日期</view>
+      <picker mode="date" value="{{form.birthDate}}" bindchange="onBirth">
+        <view class="picker">{{form.birthDate || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">联系电话</view>
+      <input class="input" type="number" model:value="{{form.phone}}" placeholder="老人或家属电话" />
+    </view>
+    <view class="field">
+      <view class="label">行动能力</view>
+      <picker range="{{mobilityOptions}}" bindchange="onMobility">
+        <view class="picker">{{form.mobility || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">病史</view>
+      <textarea class="textarea" model:value="{{form.medicalHistory}}" placeholder="如：高血压，日常服药" />
+    </view>
+    <view class="field">
+      <view class="label">过敏史</view>
+      <input class="input" model:value="{{form.allergy}}" placeholder="如：青霉素" />
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn-primary" bindtap="save">保存档案</view>
+  </view>
+</view>
